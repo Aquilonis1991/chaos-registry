@@ -35,7 +35,7 @@ import { useUIText } from "@/hooks/useUIText";
 interface EditTopicDialogProps {
   topicId: string;
   currentTitle: string;
-  currentDescription?: string;
+  currentDescription?: string | null;
   currentOptions: string[];
   createdAt: string;
   onEditSuccess?: () => void;
@@ -53,12 +53,13 @@ interface EditTopicDialogProps {
 export const EditTopicDialog = ({
   topicId,
   currentTitle,
-  currentDescription = '',
+  currentDescription: rawDescription,
   currentOptions,
   createdAt,
   onEditSuccess,
   triggerClassName
 }: EditTopicDialogProps) => {
+  const currentDescription = rawDescription ?? '';
   const { language } = useLanguage();
   const { getText } = useUIText(language);
   const [open, setOpen] = useState(false);
@@ -268,7 +269,7 @@ export const EditTopicDialog = ({
       return;
     }
 
-    if (description.length > 500) {
+    if ((description ?? '').length > 500) {
       toast.error(getText('editTopic.error.descriptionMaxLength', '說明不能超過 500 個字元'));
       return;
     }
@@ -386,7 +387,7 @@ export const EditTopicDialog = ({
               maxLength={500}
             />
             <p className="text-xs text-muted-foreground">
-              {description.length}/500
+              {(description ?? '').length}/500
             </p>
           </div>
 

@@ -32,7 +32,8 @@ export const useTopicOperations = () => {
   /* New Discount Logic */
   const checkDailyDiscountEligibility = async (): Promise<boolean> => {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
       if (!user) return false;
 
       const { data, error } = await (supabase.rpc as any)('check_daily_topic_eligibility', {
@@ -59,7 +60,8 @@ export const useTopicOperations = () => {
       console.log('Creating topic with data (simplified version):', { ...data, end_at: endDate.toISOString() });
 
       // 簡化版本：直接插入資料庫，不使用 Edge Function
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
 
       if (!user) {
         throw new Error('未登入');

@@ -449,12 +449,14 @@ const CreateTopicPage = () => {
     : Math.max(0, exposureCost + durationCost + Number(baseCost) - dailyDiscount);
 
   // Check free create qualification
+  // Run once per signed-in profile, not on every render/keystroke
   useEffect(() => {
-    if (profile) {
+    if (profile?.id) {
       checkFreeCreateQualification().then(setHasFreeCreateQualification);
       checkDailyDiscountEligibility().then(setIsDailyDiscountEligible);
     }
-  }, [profile, checkFreeCreateQualification, checkDailyDiscountEligibility]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profile?.id]);
 
   const addOption = () => {
     if (options.length < 6) {

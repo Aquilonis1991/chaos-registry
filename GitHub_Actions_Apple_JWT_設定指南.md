@@ -56,11 +56,8 @@
    - **Secret**：`.p8` 檔案的完整內容
      ```
      -----BEGIN PRIVATE KEY-----
-     MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgxc06bXb/D64XE54t
-     oFKc2+SK5b2zrp6TSCx+JKI1VSygCgYIKoZIzj0DAQehRANCAARzcBemx7f+5wWP
-     pXNq8EQAjnXWMXI51o/Y85FlLVpVIf23ro1Qe+ofH63B8pxh3kTzNRVo7e8Fj5iZ
-     xTlEx9GA
-     -----END PRIVATE KEY-----
+<YOUR_AuthKey_XXXX.p8 內容，請勿提交>
+-----END PRIVATE KEY-----
      ```
    - ⚠️ **重要**：必須包含完整的內容，包括 BEGIN 和 END 標記
    - 點擊 **Add secret**
